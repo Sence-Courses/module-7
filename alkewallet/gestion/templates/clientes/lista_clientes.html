@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Clientes
+{% endblock %}
+
+{% block contenido %}
+  <main>
+    <section class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <h1 class="text-center my-5">Lista Clientes</h1>
+
+          <table class="table table-bordered">
+            <thead>
+              <tr class="table-success">
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Telefono</th>
+                <th>Detalle</th>
+              </tr>                
+            </thead>
+            <tbody>
+              {% for cliente in clientes %}
+                <tr>
+                  <td>{{ cliente.id }}</td>
+                  <td>{{ cliente.nombre }}</td>
+                  <td>{{ cliente.email }}</td>
+                  <td>{{ cliente.telefono }}</td>
+                  <td>
+                    <a class="nav-link" href="{% url 'detalle_cliente' cliente.id %}">
+                      Ver cliente
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+{% endblock %}
