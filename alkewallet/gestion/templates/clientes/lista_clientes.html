@@ -18,7 +18,7 @@ Clientes
                 <th>Nombre</th>
                 <th>Email</th>
                 <th>Telefono</th>
-                <th>Detalle</th>
+                <th>Acciones</th>
               </tr>                
             </thead>
             <tbody>
@@ -30,7 +30,22 @@ Clientes
                   <td>{{ cliente.telefono }}</td>
                   <td>
                     <a class="nav-link" href="{% url 'detalle_cliente' cliente.id %}">
-                      Ver cliente
+                      <div class="icon-container">
+                        <i class="fa-solid fa-circle-info" style="color: blue;"></i>
+                        <span style="font-size: 12px; color: blue;">Detalle</span>
+                      </div>
+                    </a>
+                    <a class="nav-link" href="{% url 'editar_cliente' cliente.id %}">
+                      <div class="icon-container">
+                        <i class="fa-solid fa-pen-to-square" style="color: blue;"></i>
+                        <span style="font-size: 12px; color: blue;">Editar</span>
+                      </div>
+                    </a>
+                    <a class="nav-link" href="{% url 'eliminar_cliente' cliente.id %}">
+                      <div class="icon-container">
+                        <i class="fa-solid fa-user-xmark" style="color: blue;"></i>
+                        <span style="font-size: 12px; color: blue;">Eliminar</span>
+                      </div>
                     </a>
                   </td>
                 </tr>
